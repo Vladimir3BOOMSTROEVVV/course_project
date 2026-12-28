@@ -271,17 +271,41 @@ $$
 Все статистические характеристики вычисляются по упорядоченным временным рядам `data.que`, `data.tls`, `data.dns` длиной `actual_n`:
 
 1. **Среднее арифметическое (`calc_mean`):**
-   $$\bar{X} = \frac{1}{n} \sum_{i=0}^{n-1} X[i]$$
+
+   $$
+   \bar{X} = \frac{1}{n} \sum_{i=0}^{n-1} X[i]
+   $$
+
 2. **Минимум и максимум (`calc_min`, `calc_max`):**
-   $$X_{\min} = \min_{0 \le i < n} X[i], \qquad X_{\max} = \max_{0 \le i < n} X[i]$$
+
+   $$
+   X_{\min} = \min_{0 \le i < n} X[i], \qquad X_{\max} = \max_{0 \le i < n} X[i]
+   $$
+
 3. **Размах (`calc_range`):**
-   $$R = X_{\max} - X_{\min}$$
+
+   $$
+   R = X_{\max} - X_{\min}
+   $$
+
 4. **Среднее квадратическое отклонение (`calc_std_dev`):**
-   $$\sigma = \sqrt{\frac{1}{n} \sum_{i=0}^{n-1} \left(X[i] - \bar{X}\right)^2}$$
+
+   $$
+   \sigma = \sqrt{\frac{1}{n} \sum_{i=0}^{n-1} \left(X[i] - \bar{X}\right)^2}
+   $$
+
 5. **Коэффициент вариации (`calc_coefficient_of_variation`):**
-   $$CV = \begin{cases} \dfrac{\sigma}{\bar{X}}, & |\bar{X}| \ge \text{EPS} \\ 0, & |\bar{X}| < \text{EPS} \end{cases}$$
+
+   $$
+   CV = \begin{cases} \dfrac{\sigma}{\bar{X}}, & |\bar{X}| \ge \text{EPS}, \\ 0, & |\bar{X}| < \text{EPS}. \end{cases}
+   $$
+
 6. **Сравнение частей интервала (`compare_interval_parts`):** при $n \ge 2$ интервал делится на $m = \lfloor n / 2 \rfloor$ и $n - m$ элементов (при нечётном $n = 5$: $2$ и $3$ элемента; при $n < 2$ возвращается $0$):
-   $$\Delta_{\text{int}} = \frac{1}{n - m}\sum_{i=m}^{n-1} X[i] - \frac{1}{m}\sum_{i=0}^{m-1} X[i]$$
+
+   $$
+   \Delta_{\text{int}} = \frac{1}{n - m}\sum_{i=m}^{n-1} X[i] - \frac{1}{m}\sum_{i=0}^{m-1} X[i]
+   $$
+
 7. **Сравнение компонентов (`compare_components`):** определение индекса компонента с наибольшим средним значением $\bar{X}$ и наибольшим коэффициентом вариации $CV$.
 
 ![Рисунок 4 — Блок-схема алгоритма статистического анализа](stats_analysis.png)
