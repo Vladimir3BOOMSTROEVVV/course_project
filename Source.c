@@ -29,9 +29,9 @@ int main(void) {
     setlocale(LC_ALL, "RUS");
     setlocale(LC_NUMERIC, "C");
 
-    printf("Программа контроля облачной инфраструктуры (вариант 8).\n");
-    printf("Читает телеметрию из файла input.txt, строит временные ряды QUE, TLS, DNS,\n");
-    printf("вычисляет темп роста (K = %d, L = %.2f, D = %d), ищет пики, инциденты и статистики.\n\n", K, L, D);
+    printf("РџСЂРѕРіСЂР°РјРјР° РєРѕРЅС‚СЂРѕР»СЏ РѕР±Р»Р°С‡РЅРѕР№ РёРЅС„СЂР°СЃС‚СЂСѓРєС‚СѓСЂС‹ (РІР°СЂРёР°РЅС‚ 8).\n");
+    printf("Р§РёС‚Р°РµС‚ С‚РµР»РµРјРµС‚СЂРёСЋ РёР· С„Р°Р№Р»Р° input.txt, СЃС‚СЂРѕРёС‚ РІСЂРµРјРµРЅРЅС‹Рµ СЂСЏРґС‹ QUE, TLS, DNS,\n");
+    printf("РІС‹С‡РёСЃР»СЏРµС‚ С‚РµРјРї СЂРѕСЃС‚Р° (K = %d, L = %.2f, D = %d), РёС‰РµС‚ РїРёРєРё, РёРЅС†РёРґРµРЅС‚С‹ Рё СЃС‚Р°С‚РёСЃС‚РёРєРё.\n\n", K, L, D);
 
     for (i = 0; i < N; i++) {
         data.que[i] = 0.0;
@@ -50,11 +50,11 @@ int main(void) {
 
     total_read = read_telemetry_file("input.txt", &data, &stats);
     if (total_read < 0) {
-        printf("Ошибка: не удалось открыть файл input.txt.\n");
+        printf("РћС€РёР±РєР°: РЅРµ СѓРґР°Р»РѕСЃСЊ РѕС‚РєСЂС‹С‚СЊ С„Р°Р№Р» input.txt.\n");
         return 1;
     }
     if (total_read == 0) {
-        printf("Ошибка: файл input.txt пуст или не содержит корректных записей.\n");
+        printf("РћС€РёР±РєР°: С„Р°Р№Р» input.txt РїСѓСЃС‚ РёР»Рё РЅРµ СЃРѕРґРµСЂР¶РёС‚ РєРѕСЂСЂРµРєС‚РЅС‹С… Р·Р°РїРёСЃРµР№.\n");
         return 1;
     }
 
@@ -91,17 +91,17 @@ int main(void) {
         actual_n = n_dns;
     }
     if (actual_n == 0) {
-        printf("Ошибка: нет ни одного полного отсчёта по всем трём компонентам.\n");
+        printf("РћС€РёР±РєР°: РЅРµС‚ РЅРё РѕРґРЅРѕРіРѕ РїРѕР»РЅРѕРіРѕ РѕС‚СЃС‡С‘С‚Р° РїРѕ РІСЃРµРј С‚СЂС‘Рј РєРѕРјРїРѕРЅРµРЅС‚Р°Рј.\n");
         return 1;
     }
 
-    printf("=== 1. Чтение файла input.txt ===\n");
-    printf("Принято корректных записей: %d\n", total_read);
-    printf("Пропущено неизвестных кодов (XYZ и др.): %d\n", stats.skipped_unknown);
-    printf("Пропущено некорректных записей: %d\n", stats.skipped_invalid);
-    printf("Пропущено из-за переполнения массива (t > %d): %d\n\n", N, stats.skipped_overflow);
+    printf("=== 1. Р§С‚РµРЅРёРµ С„Р°Р№Р»Р° input.txt ===\n");
+    printf("РџСЂРёРЅСЏС‚Рѕ РєРѕСЂСЂРµРєС‚РЅС‹С… Р·Р°РїРёСЃРµР№: %d\n", total_read);
+    printf("РџСЂРѕРїСѓС‰РµРЅРѕ РЅРµРёР·РІРµСЃС‚РЅС‹С… РєРѕРґРѕРІ (XYZ Рё РґСЂ.): %d\n", stats.skipped_unknown);
+    printf("РџСЂРѕРїСѓС‰РµРЅРѕ РЅРµРєРѕСЂСЂРµРєС‚РЅС‹С… Р·Р°РїРёСЃРµР№: %d\n", stats.skipped_invalid);
+    printf("РџСЂРѕРїСѓС‰РµРЅРѕ РёР·-Р·Р° РїРµСЂРµРїРѕР»РЅРµРЅРёСЏ РјР°СЃСЃРёРІР° (t > %d): %d\n\n", N, stats.skipped_overflow);
 
-    printf("Временные ряды (t = 1..%d):\n", actual_n);
+    printf("Р’СЂРµРјРµРЅРЅС‹Рµ СЂСЏРґС‹ (t = 1..%d):\n", actual_n);
     printf("  t |   QUE  |   TLS  |   DNS\n");
     printf("----+--------+--------+-------\n");
     for (i = 0; i < actual_n; i++) {
@@ -109,9 +109,9 @@ int main(void) {
     }
     printf("\n");
 
-    printf("=== 2. Производные показатели и контроль состояния (K = %d, L = %.2f) ===\n", K, L);
+    printf("=== 2. РџСЂРѕРёР·РІРѕРґРЅС‹Рµ РїРѕРєР°Р·Р°С‚РµР»Рё Рё РєРѕРЅС‚СЂРѕР»СЊ СЃРѕСЃС‚РѕСЏРЅРёСЏ (K = %d, L = %.2f) ===\n", K, L);
     if (actual_n <= K) {
-        printf("Недостаточно отсчётов для шага K = %d (имеется %d).\n\n", K, actual_n);
+        printf("РќРµРґРѕСЃС‚Р°С‚РѕС‡РЅРѕ РѕС‚СЃС‡С‘С‚РѕРІ РґР»СЏ С€Р°РіР° K = %d (РёРјРµРµС‚СЃСЏ %d).\n\n", K, actual_n);
     }
     else {
         printf("\nQUE:\n");
@@ -119,10 +119,10 @@ int main(void) {
             q_que[i] = calc_ratio(data.que[i], data.que[i - K]);
             st_que[i] = check_state(q_que[i], L);
             if (st_que[i] == 1) {
-                printf("  t=%d: Q[%d] = %.4f (|Q - 1| = %.4f) -> ТРЕВОГА\n", i + 1, i, q_que[i], fabs(q_que[i] - 1.0));
+                printf("  t=%d: Q[%d] = %.4f (|Q - 1| = %.4f) -> РўР Р•Р’РћР“Рђ\n", i + 1, i, q_que[i], fabs(q_que[i] - 1.0));
             }
             else {
-                printf("  t=%d: Q[%d] = %.4f (|Q - 1| = %.4f) -> НОРМА\n", i + 1, i, q_que[i], fabs(q_que[i] - 1.0));
+                printf("  t=%d: Q[%d] = %.4f (|Q - 1| = %.4f) -> РќРћР РњРђ\n", i + 1, i, q_que[i], fabs(q_que[i] - 1.0));
             }
         }
         printf("\nTLS:\n");
@@ -130,10 +130,10 @@ int main(void) {
             q_tls[i] = calc_ratio(data.tls[i], data.tls[i - K]);
             st_tls[i] = check_state(q_tls[i], L);
             if (st_tls[i] == 1) {
-                printf("  t=%d: Q[%d] = %.4f (|Q - 1| = %.4f) -> ТРЕВОГА\n", i + 1, i, q_tls[i], fabs(q_tls[i] - 1.0));
+                printf("  t=%d: Q[%d] = %.4f (|Q - 1| = %.4f) -> РўР Р•Р’РћР“Рђ\n", i + 1, i, q_tls[i], fabs(q_tls[i] - 1.0));
             }
             else {
-                printf("  t=%d: Q[%d] = %.4f (|Q - 1| = %.4f) -> НОРМА\n", i + 1, i, q_tls[i], fabs(q_tls[i] - 1.0));
+                printf("  t=%d: Q[%d] = %.4f (|Q - 1| = %.4f) -> РќРћР РњРђ\n", i + 1, i, q_tls[i], fabs(q_tls[i] - 1.0));
             }
         }
         printf("\nDNS:\n");
@@ -141,16 +141,16 @@ int main(void) {
             q_dns[i] = calc_ratio(data.dns[i], data.dns[i - K]);
             st_dns[i] = check_state(q_dns[i], L);
             if (st_dns[i] == 1) {
-                printf("  t=%d: Q[%d] = %.4f (|Q - 1| = %.4f) -> ТРЕВОГА\n", i + 1, i, q_dns[i], fabs(q_dns[i] - 1.0));
+                printf("  t=%d: Q[%d] = %.4f (|Q - 1| = %.4f) -> РўР Р•Р’РћР“Рђ\n", i + 1, i, q_dns[i], fabs(q_dns[i] - 1.0));
             }
             else {
-                printf("  t=%d: Q[%d] = %.4f (|Q - 1| = %.4f) -> НОРМА\n", i + 1, i, q_dns[i], fabs(q_dns[i] - 1.0));
+                printf("  t=%d: Q[%d] = %.4f (|Q - 1| = %.4f) -> РќРћР РњРђ\n", i + 1, i, q_dns[i], fabs(q_dns[i] - 1.0));
             }
         }
         printf("\n");
     }
 
-    printf("=== 3. Анализ динамики: инциденты (ровно 1 проблемный компонент) ===\n");
+    printf("=== 3. РђРЅР°Р»РёР· РґРёРЅР°РјРёРєРё: РёРЅС†РёРґРµРЅС‚С‹ (СЂРѕРІРЅРѕ 1 РїСЂРѕР±Р»РµРјРЅС‹Р№ РєРѕРјРїРѕРЅРµРЅС‚) ===\n");
     for (i = K; i < actual_n; i++) {
         if (check_incident(st_que[i], st_tls[i], st_dns[i]) == 1) {
             if (st_que[i] == 1) {
@@ -166,24 +166,24 @@ int main(void) {
                 bad_q = (float)q_dns[i];
             }
             incidents[inc_count] = create_incident(i + 1, bad_type, 1, bad_q);
-            printf("  t=%d: ИНЦИДЕНТ (компонент: %s, type=%d, count=%d, Q=%.4f)\n",
+            printf("  t=%d: РРќР¦РР”Р•РќРў (РєРѕРјРїРѕРЅРµРЅС‚: %s, type=%d, count=%d, Q=%.4f)\n",
                 incidents[inc_count].time, comp_names[incidents[inc_count].type],
                 incidents[inc_count].type, incidents[inc_count].count, incidents[inc_count].value);
             inc_count++;
         }
         else {
-            printf("  t=%d: инцидента нет\n", i + 1);
+            printf("  t=%d: РёРЅС†РёРґРµРЅС‚Р° РЅРµС‚\n", i + 1);
         }
     }
-    printf("Всего зафиксировано инцидентов: %d\n\n", inc_count);
+    printf("Р’СЃРµРіРѕ Р·Р°С„РёРєСЃРёСЂРѕРІР°РЅРѕ РёРЅС†РёРґРµРЅС‚РѕРІ: %d\n\n", inc_count);
 
-    printf("=== 4. Поиск локальных пиков (X[i] > X[i-1] и X[i] > X[i+1]) ===\n");
+    printf("=== 4. РџРѕРёСЃРє Р»РѕРєР°Р»СЊРЅС‹С… РїРёРєРѕРІ (X[i] > X[i-1] Рё X[i] > X[i+1]) ===\n");
     peak_cnt_que = find_peaks(data.que, actual_n, peaks_que);
     peak_cnt_tls = find_peaks(data.tls, actual_n, peaks_tls);
     peak_cnt_dns = find_peaks(data.dns, actual_n, peaks_dns);
-    printf("  QUE (пиков: %d):", peak_cnt_que);
+    printf("  QUE (РїРёРєРѕРІ: %d):", peak_cnt_que);
     if (peak_cnt_que == 0) {
-        printf(" нет\n");
+        printf(" РЅРµС‚\n");
     }
     else {
         for (i = 0; i < peak_cnt_que; i++) {
@@ -191,9 +191,9 @@ int main(void) {
         }
         printf("\n");
     }
-    printf("  TLS (пиков: %d):", peak_cnt_tls);
+    printf("  TLS (РїРёРєРѕРІ: %d):", peak_cnt_tls);
     if (peak_cnt_tls == 0) {
-        printf(" нет\n");
+        printf(" РЅРµС‚\n");
     }
     else {
         for (i = 0; i < peak_cnt_tls; i++) {
@@ -201,9 +201,9 @@ int main(void) {
         }
         printf("\n");
     }
-    printf("  DNS (пиков: %d):", peak_cnt_dns);
+    printf("  DNS (РїРёРєРѕРІ: %d):", peak_cnt_dns);
     if (peak_cnt_dns == 0) {
-        printf(" нет\n");
+        printf(" РЅРµС‚\n");
     }
     else {
         for (i = 0; i < peak_cnt_dns; i++) {
@@ -213,54 +213,54 @@ int main(void) {
     }
     printf("\n");
 
-    printf("=== 5. Статистический анализ временных рядов X ===\n");
+    printf("=== 5. РЎС‚Р°С‚РёСЃС‚РёС‡РµСЃРєРёР№ Р°РЅР°Р»РёР· РІСЂРµРјРµРЅРЅС‹С… СЂСЏРґРѕРІ X ===\n");
     mean_que = calc_mean(data.que, actual_n);
     mean_tls = calc_mean(data.tls, actual_n);
     mean_dns = calc_mean(data.dns, actual_n);
     cv_que = calc_coefficient_of_variation(data.que, actual_n);
     cv_tls = calc_coefficient_of_variation(data.tls, actual_n);
     cv_dns = calc_coefficient_of_variation(data.dns, actual_n);
-    printf("QUE: среднее = %.4f, min = %.2f, max = %.2f, размах = %.2f, std = %.4f, CV = %.4f (%.2f%%)\n", mean_que, calc_min(data.que, actual_n), calc_max(data.que, actual_n), calc_range(data.que, actual_n), calc_std_dev(data.que, actual_n), cv_que, cv_que * 100.0);
-    printf("TLS: среднее = %.4f, min = %.2f, max = %.2f, размах = %.2f, std = %.4f, CV = %.4f (%.2f%%)\n", mean_tls, calc_min(data.tls, actual_n), calc_max(data.tls, actual_n), calc_range(data.tls, actual_n), calc_std_dev(data.tls, actual_n), cv_tls, cv_tls * 100.0);
-    printf("DNS: среднее = %.4f, min = %.2f, max = %.2f, размах = %.2f, std = %.4f, CV = %.4f (%.2f%%)\n\n", mean_dns, calc_min(data.dns, actual_n), calc_max(data.dns, actual_n), calc_range(data.dns, actual_n), calc_std_dev(data.dns, actual_n), cv_dns, cv_dns * 100.0);
+    printf("QUE: СЃСЂРµРґРЅРµРµ = %.4f, min = %.2f, max = %.2f, СЂР°Р·РјР°С… = %.2f, std = %.4f, CV = %.4f (%.2f%%)\n", mean_que, calc_min(data.que, actual_n), calc_max(data.que, actual_n), calc_range(data.que, actual_n), calc_std_dev(data.que, actual_n), cv_que, cv_que * 100.0);
+    printf("TLS: СЃСЂРµРґРЅРµРµ = %.4f, min = %.2f, max = %.2f, СЂР°Р·РјР°С… = %.2f, std = %.4f, CV = %.4f (%.2f%%)\n", mean_tls, calc_min(data.tls, actual_n), calc_max(data.tls, actual_n), calc_range(data.tls, actual_n), calc_std_dev(data.tls, actual_n), cv_tls, cv_tls * 100.0);
+    printf("DNS: СЃСЂРµРґРЅРµРµ = %.4f, min = %.2f, max = %.2f, СЂР°Р·РјР°С… = %.2f, std = %.4f, CV = %.4f (%.2f%%)\n\n", mean_dns, calc_min(data.dns, actual_n), calc_max(data.dns, actual_n), calc_range(data.dns, actual_n), calc_std_dev(data.dns, actual_n), cv_dns, cv_dns * 100.0);
 
-    printf("=== 6. Сравнение частей интервала (2-я часть минус 1-я часть) ===\n");
+    printf("=== 6. РЎСЂР°РІРЅРµРЅРёРµ С‡Р°СЃС‚РµР№ РёРЅС‚РµСЂРІР°Р»Р° (2-СЏ С‡Р°СЃС‚СЊ РјРёРЅСѓСЃ 1-СЏ С‡Р°СЃС‚СЊ) ===\n");
     trend_que = compare_interval_parts(data.que, actual_n);
     trend_tls = compare_interval_parts(data.tls, actual_n);
     trend_dns = compare_interval_parts(data.dns, actual_n);
     if (trend_que > EPS) {
-        printf("  QUE: разность средних = %+.4f (рост)\n", trend_que);
+        printf("  QUE: СЂР°Р·РЅРѕСЃС‚СЊ СЃСЂРµРґРЅРёС… = %+.4f (СЂРѕСЃС‚)\n", trend_que);
     }
     else if (trend_que < -EPS) {
-        printf("  QUE: разность средних = %+.4f (снижение)\n", trend_que);
+        printf("  QUE: СЂР°Р·РЅРѕСЃС‚СЊ СЃСЂРµРґРЅРёС… = %+.4f (СЃРЅРёР¶РµРЅРёРµ)\n", trend_que);
     }
     else {
-        printf("  QUE: разность средних = %+.4f (стабильно)\n", trend_que);
+        printf("  QUE: СЂР°Р·РЅРѕСЃС‚СЊ СЃСЂРµРґРЅРёС… = %+.4f (СЃС‚Р°Р±РёР»СЊРЅРѕ)\n", trend_que);
     }
 
     if (trend_tls > EPS) {
-        printf("  TLS: разность средних = %+.4f (рост)\n", trend_tls);
+        printf("  TLS: СЂР°Р·РЅРѕСЃС‚СЊ СЃСЂРµРґРЅРёС… = %+.4f (СЂРѕСЃС‚)\n", trend_tls);
     }
     else if (trend_tls < -EPS) {
-        printf("  TLS: разность средних = %+.4f (снижение)\n", trend_tls);
+        printf("  TLS: СЂР°Р·РЅРѕСЃС‚СЊ СЃСЂРµРґРЅРёС… = %+.4f (СЃРЅРёР¶РµРЅРёРµ)\n", trend_tls);
     }
     else {
-        printf("  TLS: разность средних = %+.4f (стабильно)\n", trend_tls);
+        printf("  TLS: СЂР°Р·РЅРѕСЃС‚СЊ СЃСЂРµРґРЅРёС… = %+.4f (СЃС‚Р°Р±РёР»СЊРЅРѕ)\n", trend_tls);
     }
 
     if (trend_dns > EPS) {
-        printf("  DNS: разность средних = %+.4f (рост)\n\n", trend_dns);
+        printf("  DNS: СЂР°Р·РЅРѕСЃС‚СЊ СЃСЂРµРґРЅРёС… = %+.4f (СЂРѕСЃС‚)\n\n", trend_dns);
     }
     else if (trend_dns < -EPS) {
-        printf("  DNS: разность средних = %+.4f (снижение)\n\n", trend_dns);
+        printf("  DNS: СЂР°Р·РЅРѕСЃС‚СЊ СЃСЂРµРґРЅРёС… = %+.4f (СЃРЅРёР¶РµРЅРёРµ)\n\n", trend_dns);
     }
     else {
-        printf("  DNS: разность средних = %+.4f (стабильно)\n\n", trend_dns);
+        printf("  DNS: СЂР°Р·РЅРѕСЃС‚СЊ СЃСЂРµРґРЅРёС… = %+.4f (СЃС‚Р°Р±РёР»СЊРЅРѕ)\n\n", trend_dns);
     }
-    printf("=== 7. Сравнение компонентов ===\n");
+    printf("=== 7. РЎСЂР°РІРЅРµРЅРёРµ РєРѕРјРїРѕРЅРµРЅС‚РѕРІ ===\n");
     max_mean_idx = compare_components(mean_que, mean_tls, mean_dns);
     max_cv_idx = compare_components(cv_que, cv_tls, cv_dns);
-    printf("  Наибольшее среднее значение X: %s\n", comp_names[max_mean_idx]);
-    printf("  Наибольшая изменчивость (CV): %s\n", comp_names[max_cv_idx]);
+    printf("  РќР°РёР±РѕР»СЊС€РµРµ СЃСЂРµРґРЅРµРµ Р·РЅР°С‡РµРЅРёРµ X: %s\n", comp_names[max_mean_idx]);
+    printf("  РќР°РёР±РѕР»СЊС€Р°СЏ РёР·РјРµРЅС‡РёРІРѕСЃС‚СЊ (CV): %s\n", comp_names[max_cv_idx]);
     return 0;
 }
