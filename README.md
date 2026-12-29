@@ -25,10 +25,10 @@
 * **Структура `Incident`:**
   ```c
   typedef struct {
-      int time;    /* номер отсчёта t */
-      int type;    /* индекс проблемного компонента (0 - QUE, 1 - TLS, 2 - DNS) */
-      int count;   /* число проблемных компонентов в отсчёте */
-      float value; /* значение производного показателя Q проблемного компонента */
+      int time;    
+      int type;   
+      int count;   
+      float value; 
   } Incident;
   ```
 
